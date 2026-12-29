@@ -42,7 +42,6 @@
       padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom));
     }
 
-    /* Kanvas 9:16 yang selalu muat di layar */
     .frame-916 {
       position: relative;
       width: min(100vw - 20px, calc((100dvh - 16px) * 9 / 16));
@@ -156,11 +155,11 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: scrollText 18s linear infinite;
+      animation: scrollText 20s linear infinite;
     }
 
     .marquee-track span {
-      padding-right: 32px;
+      padding-right: 36px;
       font-size: 12px;
       font-weight: 600;
       color: #ffe8ef;
@@ -186,17 +185,17 @@
     .headline {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(26px, 6.2vw, 36px);
-      line-height: 1.08;
+      font-size: clamp(26px, 6.2vw, 35px);
+      line-height: 1.1;
       color: #ffe6ee;
     }
 
     .typewriter-wrap {
-      min-height: 128px;
+      min-height: 148px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 12px;
+      padding: 16px 14px;
       border-radius: 20px;
       background: var(--glass);
       border: 1px solid var(--border);
@@ -206,8 +205,8 @@
     }
 
     #typewriter {
-      font-size: clamp(13.5px, 3.3vw, 16px);
-      line-height: 1.58;
+      font-size: clamp(13.5px, 3.3vw, 15.5px);
+      line-height: 1.62;
       color: #fff7fa;
     }
 
@@ -306,8 +305,8 @@
     .intro-card p {
       margin: 0 0 18px;
       font-size: 13px;
-      line-height: 1.5;
-      color: rgba(255, 232, 239, 0.85);
+      line-height: 1.55;
+      color: rgba(255, 232, 239, 0.86);
     }
   </style>
 </head>
@@ -324,16 +323,16 @@
 
         <div class="marquee-box">
           <div class="marquee-track">
-            <span>Happy 23rd Birthday Sayangku Cintaku ❤️</span>
-            <span>Semoga Selalu Sehat, Bahagia &amp; Makin Bersinar ✨</span>
-            <span>Happy 23rd Birthday Sayangku Cintaku ❤️</span>
-            <span>Semoga Selalu Sehat, Bahagia &amp; Makin Bersinar ✨</span>
+            <span>Selamat Ulang Tahun ke-23, Sayangku Cintaku ❤️</span>
+            <span>Terima Kasih Sudah Mewarnai Hariku dengan Penuh Cinta ✨</span>
+            <span>Selamat Ulang Tahun ke-23, Sayangku Cintaku ❤️</span>
+            <span>Terima Kasih Sudah Mewarnai Hariku dengan Penuh Cinta ✨</span>
           </div>
         </div>
 
         <div class="hero">
           <div class="track-tag" id="trackStatus">Musik: Prayer for Her (siap diputar)</div>
-          <h1 class="headline">Sayangku, Risna</h1>
+          <h1 class="headline">Sayangku Cintaku,<br>Risna</h1>
         </div>
 
         <div class="typewriter-wrap">
@@ -341,12 +340,12 @@
         </div>
 
         <div class="actions">
-          <button class="btn btn-primary" id="burstBtn" type="button">Hujan Love 💕</button>
-          <button class="btn btn-soft" id="replayBtn" type="button">Ulangi Pesan</button>
+          <button class="btn btn-primary" id="burstBtn" type="button">Kirim Hujan Love 💕</button>
+          <button class="btn btn-soft" id="replayBtn" type="button">Baca Ulang</button>
         </div>
 
         <div class="footer-note">
-          <span>Ketuk layar untuk love</span>
+          <span>Sentuh layar untuk love</span>
           <span class="creator">Mas Ar</span>
         </div>
       </main>
@@ -354,9 +353,9 @@
       <div class="intro" id="intro">
         <div class="intro-card">
           <div style="font-size:38px;">💌</div>
-          <h2>Untuk Risna</h2>
-          <p>Ucapan ulang tahun ke-23 (9:16). Ketuk untuk membuka pesan, love otomatis, dan musik.</p>
-          <button class="btn btn-primary" id="openBtn" type="button">Buka Ucapan ✨</button>
+          <h2>Untuk Sayangku</h2>
+          <p>Ada sepucuk surat kecil dan doa tulus di hari ulang tahunmu yang ke-23. Ketuk untuk membuka ya, cintaku.</p>
+          <button class="btn btn-primary" id="openBtn" type="button">Buka Surat Cinta ✨</button>
           <div class="creator" style="margin-top:14px;">Mas Ar</div>
         </div>
       </div>
@@ -368,9 +367,10 @@
 
   <script>
     const messages = [
-      "Di usia ke-23 ini, terima kasih sudah jadi rumah paling hangat buat aku.",
-      "Semoga semua doa yang kamu bisikkan pelan-pelan menemukan jalannya.",
-      "Tetap jadi Risna yang lembut, kuat, dan selalu bikin hari-hariku berarti ❤️"
+      "Selamat ulang tahun yang ke-23, sayangku cintaku. Di antara banyaknya hal baik yang Tuhan kirimkan dalam hidupku, mengenal dan mencintaimu adalah anugerah yang paling aku syukuri.",
+      "Terima kasih sudah hadir dengan segala kelembutanmu, jadi alasan senyumku setiap hari, dan selalu membuat hatiku merasa utuh di dekatmu.",
+      "Di usia barumu ini, aku berdoa semoga langkahmu selalu dimudahkan, hatimu selalu dijaga tetap damai, dan semua impian indah yang kamu perjuangkan pelan-pelan menjadi nyata.",
+      "Apa pun yang menanti di depan sana, kamu tidak pernah sendirian. Aku ingin terus ada di sisimu—menemani tawamu, menguatkanmu saat lelah, dan mencintaimu lebih dari kemarin. Happy birthday, Risna ❤️"
     ];
 
     const twEl = document.getElementById("typewriter");
@@ -392,7 +392,7 @@
           msgIndex = (msgIndex + 1) % messages.length;
           charIndex = 0;
           typeNext();
-        }, 2500);
+        }, 3000);
       }
     }
 
@@ -440,7 +440,7 @@
 
     document.getElementById("burstBtn").addEventListener("click", () => {
       const r = frameEl.getBoundingClientRect();
-      burstHearts(r.width / 2, r.height * 0.62, 16);
+      burstHearts(r.width / 2, r.height * 0.62, 18);
     });
 
     document.getElementById("replayBtn").addEventListener("click", () => {
@@ -520,7 +520,7 @@
       typeNext();
       toggleMusic(true);
       const r = frameEl.getBoundingClientRect();
-      burstHearts(r.width / 2, r.height * 0.5, 14);
+      burstHearts(r.width / 2, r.height * 0.5, 16);
     });
 
     for (let i = 0; i < 6; i++) setTimeout(spawnAmbientHeart, i * 450);
