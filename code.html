@@ -2,131 +2,105 @@
 <html lang="id">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Untuk Risna • 23 Tahun</title>
   <style>
     :root {
-      --bg-a: #120618;
-      --bg-b: #2e0a28;
+      --bg-a: #14051c;
+      --bg-b: #340b2c;
       --rose: #ff5c8a;
       --blush: #ffd6e0;
       --gold: #f7d996;
-      --glass: rgba(255, 255, 255, 0.08);
+      --glass: rgba(255, 255, 255, 0.09);
       --border: rgba(255, 214, 224, 0.24);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       margin: 0;
-      min-height: 100%;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       color: #fff;
       background:
-        radial-gradient(circle at 20% 15%, rgba(255, 92, 138, 0.26), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(247, 217, 150, 0.14), transparent 45%),
-        linear-gradient(155deg, var(--bg-a), var(--bg-b));
-      overflow-x: hidden;
-    }
-
-    .viewport-wrap {
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-    }
-
-    /* Frame HP / iPhone */
-    .phone {
-      position: relative;
-      width: 100%;
-      max-width: 410px;
-      height: min(844px, 94dvh);
-      border-radius: 44px;
-      padding: 12px;
-      background: linear-gradient(145deg, #2b2633, #120f17);
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        radial-gradient(circle at 18% 14%, rgba(255, 92, 138, 0.34), transparent 45%),
+        radial-gradient(circle at 82% 86%, rgba(247, 217, 150, 0.16), transparent 45%),
+        linear-gradient(165deg, var(--bg-a), var(--bg-b));
       overflow: hidden;
     }
 
-    .screen {
+    .app {
       position: relative;
       width: 100%;
-      height: 100%;
-      border-radius: 34px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 92, 138, 0.34), transparent 42%),
-        radial-gradient(circle at 82% 88%, rgba(247, 217, 150, 0.16), transparent 40%),
-        linear-gradient(165deg, #170720, #340b2c);
+      height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       cursor: pointer;
       user-select: none;
     }
 
-    /* Dynamic Island / Notch iPhone */
-    .island {
-      position: relative;
-      z-index: 6;
-      width: 118px;
-      height: 26px;
-      margin: 10px auto 6px;
-      border-radius: 999px;
-      background: #09060c;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-      flex-shrink: 0;
-    }
-
-    /* Layer Love Auto & Tap */
+    /* Layer Love Otomatis & Tap */
     .hearts-layer {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      z-index: 4;
+      z-index: 2;
       pointer-events: none;
       overflow: hidden;
     }
 
     .ambient-heart {
-      position: absolute;
-      bottom: -36px;
+      position: fixed;
+      bottom: -40px;
       pointer-events: none;
-      animation: riseAmbient var(--dur, 7s) linear forwards;
+      animation: riseAmbient var(--dur, 7.5s) linear forwards;
       opacity: 0;
     }
 
     @keyframes riseAmbient {
-      0%   { opacity: 0; transform: translateX(0) scale(0.75) rotate(-8deg); }
-      15%  { opacity: var(--peak, 0.72); }
-      85%  { opacity: var(--peak, 0.72); }
-      100% { opacity: 0; transform: translate(var(--sway, 24px), -920px) scale(1.1) rotate(16deg); }
+      0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.75) rotate(-8deg); }
+      15%  { opacity: var(--peak, 0.7); }
+      85%  { opacity: var(--peak, 0.7); }
+      100% { opacity: 0; transform: translate3d(var(--sway, 24px), -112dvh, 0) scale(1.1) rotate(16deg); }
     }
 
     .tap-heart {
-      position: absolute;
+      position: fixed;
       pointer-events: none;
       transform: translate(-50%, -50%) scale(0.4);
-      animation: popFloat var(--dur, 1.3s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popFloat var(--dur, 1.25s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
       filter: drop-shadow(0 6px 12px rgba(255, 77, 125, 0.5));
     }
 
     @keyframes popFloat {
       0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
-      20%  { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px) * 0.25), calc(-50% - 20px)) scale(1.22) rotate(var(--rot, 12deg)); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - var(--dy, 160px))) scale(0.85) rotate(calc(var(--rot, 12deg) * 2)); }
+      20%  { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px) * 0.25), calc(-50% - 20px)) scale(1.2) rotate(var(--rot, 12deg)); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - var(--dy, 150px))) scale(0.85) rotate(calc(var(--rot, 12deg) * 2)); }
     }
 
-    /* Konten di dalam layar HP */
+    /* Area Utama Bisa Scroll Halus Jika Layar Pendek */
     .content {
       position: relative;
-      z-index: 5;
+      z-index: 3;
       flex: 1;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        16px
+        max(14px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 8px 18px 14px;
-      text-align: center;
+      gap: 12px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .top-bar {
@@ -134,19 +108,20 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      flex-shrink: 0;
     }
 
     .pill {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       background: rgba(255, 92, 138, 0.2);
       border: 1px solid rgba(255, 214, 224, 0.32);
       color: var(--blush);
+      white-space: nowrap;
     }
 
     .music-btn {
@@ -154,19 +129,20 @@
       background: rgba(247, 217, 150, 0.14);
       color: var(--gold);
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11px;
+      padding: 6px 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .marquee-box {
       overflow: hidden;
       border-radius: 14px;
-      padding: 9px 0;
+      padding: 10px 0;
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 14px;
+      flex-shrink: 0;
     }
 
     .marquee-track {
@@ -177,7 +153,7 @@
 
     .marquee-track span {
       padding-right: 36px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #ffe8ef;
       white-space: nowrap;
@@ -188,35 +164,41 @@
       100% { transform: translateX(-50%); }
     }
 
+    .hero {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
     .track-tag {
-      font-size: 11px;
-      color: rgba(247, 217, 150, 0.9);
-      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: rgba(247, 217, 150, 0.92);
+      margin-bottom: 6px;
     }
 
     .headline {
-      margin: 0 0 12px;
+      margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 36px;
-      line-height: 1.08;
+      font-size: clamp(30px, 8.5vw, 42px);
+      line-height: 1.1;
       color: #ffe6ee;
     }
 
     .typewriter-wrap {
-      min-height: 132px;
+      min-height: 140px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px 16px;
       border-radius: 22px;
       background: var(--glass);
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
-      margin-bottom: 14px;
+      text-align: center;
+      flex-shrink: 0;
     }
 
     #typewriter {
-      font-size: 15.5px;
+      font-size: clamp(15px, 4.3vw, 18px);
       line-height: 1.62;
       color: #fff7fa;
     }
@@ -235,16 +217,17 @@
 
     .actions {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .btn {
       border: 0;
       border-radius: 999px;
-      padding: 11px 16px;
-      font-size: 12.5px;
+      padding: 12px 18px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -267,28 +250,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      color: rgba(255, 232, 239, 0.72);
-      padding-top: 8px;
+      font-size: 11.5px;
+      color: rgba(255, 232, 239, 0.74);
+      flex-shrink: 0;
     }
 
     .creator {
-      font-size: 10.5px;
+      font-size: 11px;
       letter-spacing: 0.06em;
-      color: rgba(247, 217, 150, 0.88);
+      color: rgba(247, 217, 150, 0.92);
       font-weight: 600;
     }
 
-    /* Layar Pembuka di dalam HP */
+    /* Layar Pembuka Fullscreen HP */
     .intro {
-      position: absolute;
+      position: fixed;
       inset: 0;
       z-index: 20;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: linear-gradient(165deg, rgba(16, 4, 20, 0.96), rgba(44, 10, 38, 0.96));
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        20px
+        max(20px, env(safe-area-inset-bottom));
+      background: linear-gradient(165deg, rgba(16, 4, 20, 0.97), rgba(44, 10, 38, 0.97));
+      transition: opacity 0.5s ease, visibility 0.5s ease;
     }
 
     .intro.hide {
@@ -299,8 +286,9 @@
 
     .intro-card {
       width: 100%;
+      max-width: 380px;
       padding: 28px 22px;
-      border-radius: 28px;
+      border-radius: 26px;
       text-align: center;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 214, 224, 0.25);
@@ -314,86 +302,58 @@
 
     .intro-card p {
       margin: 0 0 20px;
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.55;
-      color: rgba(255, 232, 239, 0.84);
-    }
-
-    .home-bar {
-      width: 120px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
-      margin: 6px auto 0;
-    }
-
-    @media (max-width: 460px) {
-      .viewport-wrap { padding: 0; }
-      .phone {
-        max-width: 100%;
-        height: 100dvh;
-        border-radius: 0;
-        border: 0;
-        padding: 0;
-      }
-      .screen { border-radius: 0; }
+      color: rgba(255, 232, 239, 0.85);
     }
   </style>
 </head>
 <body>
-  <div class="viewport-wrap">
-    <div class="phone">
-      <div class="screen" id="screen">
-        <div class="island"></div>
-        <div class="hearts-layer" id="heartsLayer"></div>
+  <div class="app" id="app">
+    <div class="hearts-layer" id="heartsLayer"></div>
 
-        <div class="content">
-          <div>
-            <div class="top-bar">
-              <div class="pill">23 Tahun • Risna</div>
-              <button class="music-btn" id="musicBtn" type="button">♪ Prayer for Her</button>
-            </div>
+    <main class="content">
+      <div class="top-bar">
+        <div class="pill">23 Tahun • Risna</div>
+        <button class="music-btn" id="musicBtn" type="button">♪ Prayer for Her</button>
+      </div>
 
-            <div class="marquee-box">
-              <div class="marquee-track">
-                <span>Happy 23rd Birthday Sayangku Cintaku ❤️</span>
-                <span>Semoga Selalu Sehat, Bahagia &amp; Makin Bersinar ✨</span>
-                <span>Happy 23rd Birthday Sayangku Cintaku ❤️</span>
-                <span>Semoga Selalu Sehat, Bahagia &amp; Makin Bersinar ✨</span>
-              </div>
-            </div>
-
-            <div class="track-tag" id="trackStatus">Musik: Prayer for Her (siap diputar)</div>
-            <h1 class="headline">Sayangku, Risna</h1>
-
-            <div class="typewriter-wrap">
-              <div><span id="typewriter"></span><span class="cursor"></span></div>
-            </div>
-
-            <div class="actions">
-              <button class="btn btn-primary" id="burstBtn" type="button">Hujan Love 💕</button>
-              <button class="btn btn-soft" id="replayBtn" type="button">Ulangi Pesan</button>
-            </div>
-          </div>
-
-          <div>
-            <div class="footer-note">
-              <span>Ketuk layar untuk love</span>
-              <span class="creator">Mas Ar</span>
-            </div>
-            <div class="home-bar"></div>
-          </div>
+      <div class="marquee-box">
+        <div class="marquee-track">
+          <span>Happy 23rd Birthday Sayangku Cintaku ❤️</span>
+          <span>Semoga Selalu Sehat, Bahagia &amp; Makin Bersinar ✨</span>
+          <span>Happy 23rd Birthday Sayangku Cintaku ❤️</span>
+          <span>Semoga Selalu Sehat, Bahagia &amp; Makin Bersinar ✨</span>
         </div>
+      </div>
 
-        <div class="intro" id="intro">
-          <div class="intro-card">
-            <div style="font-size:40px;">💌</div>
-            <h2>Untuk Risna</h2>
-            <p>Versi HP khusus ulang tahun ke-23. Ketuk untuk membuka pesan, love otomatis, dan musik.</p>
-            <button class="btn btn-primary" id="openBtn" type="button">Buka Ucapan ✨</button>
-            <div class="creator" style="margin-top:16px;">Mas Ar</div>
-          </div>
-        </div>
+      <div class="hero">
+        <div class="track-tag" id="trackStatus">Musik: Prayer for Her (siap diputar)</div>
+        <h1 class="headline">Sayangku, Risna</h1>
+      </div>
+
+      <div class="typewriter-wrap">
+        <div><span id="typewriter"></span><span class="cursor"></span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="burstBtn" type="button">Hujan Love 💕</button>
+        <button class="btn btn-soft" id="replayBtn" type="button">Ulangi Pesan</button>
+      </div>
+
+      <div class="footer-note">
+        <span>Ketuk layar untuk love</span>
+        <span class="creator">Mas Ar</span>
+      </div>
+    </main>
+
+    <div class="intro" id="intro">
+      <div class="intro-card">
+        <div style="font-size:42px;">💌</div>
+        <h2>Untuk Risna</h2>
+        <p>Ucapan ulang tahun ke-23. Ketuk untuk membuka pesan, love otomatis, dan musik.</p>
+        <button class="btn btn-primary" id="openBtn" type="button">Buka Ucapan ✨</button>
+        <div class="creator" style="margin-top:16px;">Mas Ar</div>
       </div>
     </div>
   </div>
@@ -410,7 +370,7 @@
 
     const twEl = document.getElementById("typewriter");
     const heartsLayer = document.getElementById("heartsLayer");
-    const screenEl = document.getElementById("screen");
+    const appEl = document.getElementById("app");
     const heartEmojis = ["❤️", "💖", "💘", "💕", "🩷"];
 
     let msgIndex = 0, charIndex = 0, typingTimer = null;
@@ -437,7 +397,7 @@
       el.className = "ambient-heart";
       el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
       el.style.left = (6 + Math.random() * 88) + "%";
-      el.style.fontSize = (14 + Math.random() * 14) + "px";
+      el.style.fontSize = (15 + Math.random() * 14) + "px";
       el.style.setProperty("--sway", (Math.random() * 70 - 35).toFixed(0) + "px");
       el.style.setProperty("--dur", (5.5 + Math.random() * 4.5).toFixed(1) + "s");
       el.style.setProperty("--peak", (0.35 + Math.random() * 0.4).toFixed(2));
@@ -469,15 +429,13 @@
       }
     }
 
-    screenEl.addEventListener("pointerdown", (e) => {
+    appEl.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button") || e.target.closest("#intro")) return;
-      const rect = screenEl.getBoundingClientRect();
-      burstHearts(e.clientX - rect.left, e.clientY - rect.top, 7);
+      burstHearts(e.clientX, e.clientY, 7);
     });
 
     document.getElementById("burstBtn").addEventListener("click", () => {
-      const r = screenEl.getBoundingClientRect();
-      burstHearts(r.width / 2, r.height * 0.62, 18);
+      burstHearts(window.innerWidth / 2, window.innerHeight * 0.62, 18);
     });
 
     document.getElementById("replayBtn").addEventListener("click", () => {
@@ -557,8 +515,7 @@
       document.getElementById("intro").classList.add("hide");
       typeNext();
       toggleMusic(true);
-      const r = screenEl.getBoundingClientRect();
-      burstHearts(r.width / 2, r.height * 0.5, 14);
+      burstHearts(window.innerWidth / 2, window.innerHeight * 0.5, 14);
     });
 
     // Mulai love otomatis sejak halaman terbuka
